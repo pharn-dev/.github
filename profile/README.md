@@ -1,56 +1,44 @@
-# PHARN Dev
+# Pharn
 
-**Know if an agent's PR is safe to merge.**
+**Agents write the code. You still ship it.**
 
-We build the floor for AI-assisted development. The main product is **pharn-ci** — one CI check that tells a team whether an agent's pull request is safe to merge.
+Open-source tools for developers who work with coding agents.
 
-## Main product
+No SaaS. No signup. Just tools.
 
-### [pharn-ci](https://github.com/pharn-dev/pharn-ci) — One CI check for agent PRs
+## Tools
 
-Agents write diffs faster than people can review them. pharn-ci runs on every pull request and answers the cheap, mechanical questions before a human opens it:
+### [pharn-guard](https://github.com/pharn-dev/pharn-guard) — A merge gate with no LLM in it
 
-- Did the tests actually execute the new code? (diff coverage)
-- Does the repository tell agents how to work in it? (agent setup inventory)
-- Did someone skip, delete, or weaken tests? (test integrity)
+A coding agent can get CI back to green by fixing a bug.
+It can also get there by skipping the test that caught it.
 
-One GitHub Action. One PR comment. One status check. AI-agnostic. Deterministic. Source code never leaves your CI.
+Pharn Guard checks pull requests for uncovered code, deleted or
+weakened tests, risky dependencies and secrets in agent configurations.
 
-```yaml
-- uses: pharn-dev/pharn-ci@v0
-```
+One GitHub Action. One PR comment. One status check.
+Same input, same verdict, every time.
 
-[pharn-ci](https://github.com/pharn-dev/pharn-ci) · [pharn.dev](https://pharn.dev)
+### [pharn-loop](https://github.com/pharn-dev/pharn-loop) — From a task to a branch ready for review
 
-## Open-source methodology
+Give a coding agent a task. Pharn Loop drives it through implementation,
+testing and verification until the checks pass or a limit is reached.
 
-### [PHARN](https://github.com/pharn-dev/pharn-oss) — Ship features right with AI agents
+Works with Claude Code, Codex CLI and other headless coding agents.
+Uses Pharn Guard to verify the result.
 
-The open-source methodology that keeps the reasoning next to the code. Spec, plan, and checks stay in Git, so months later you can still answer what was asked, what was checked, and what was only the model's opinion.
+*Early development.*
 
-```bash
-npx @pharn-dev/pharn@latest init
-```
+### [pharn-node-diagnostics](https://github.com/pharn-dev/pharn-node-diagnostics) — See what your Node.js app is doing
 
-[pharn-oss](https://github.com/pharn-dev/pharn-oss) · [pharn-cli](https://github.com/pharn-dev/pharn-cli)
+Lightweight runtime diagnostics for Node.js.
 
-## Runtime diagnostics
+Event loop lag, memory usage, garbage collection, HTTP request traces
+and stream backpressure. A local dashboard for you and structured
+output for your coding agent.
 
-### [Phargus](https://github.com/pharn-dev/phargus) — See what's running in your Node.js app
+## Contributing
 
-Lightweight, zero-dependency runtime diagnostics for Node.js. Event loop lag, memory, GC, HTTP requests, and stream backpressure. No account required.
+Found a bug? Have an idea? Want to contribute?
 
-[Explore Phargus](https://github.com/pharn-dev/phargus)
-
-## Ecosystem
-
-- **[skills](https://github.com/pharn-dev/skills):** Claude Code skills for Pharn and Phargus.
-- **[pharn-cli](https://github.com/pharn-dev/pharn-cli):** Install and update PHARN in existing projects.
-
-## Our approach
-
-We favor behavior you can read over black boxes, claims you can check over claims you have to trust, and tools that fit the workflow you already have. The floor is only as strong as the cases it refuses to guess on.
-
-## Get involved
-
-Explore the repositories, read their documented limitations, report a concrete issue, or contribute an improvement. Each product's README is the best place to start.
+Open an issue or send a pull request in the relevant repository.
